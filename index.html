@@ -46,10 +46,9 @@
     .pill .arrow { flex: none; }
 
     /* ── nav ── */
-    .nav { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+    .nav { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; }
     .nav .pill { width: 100%; justify-content: flex-start; }
-    .nav .pill:first-child { grid-column: span 6; }
-    .nav .pill:not(:first-child) { grid-column: span 2; }
+    .nav .pill:nth-child(n+3) { padding-left: 18px; padding-right: 40px; }
 
     /* ── views ── */
     #app { min-height: 70vh; }
@@ -68,12 +67,15 @@
 
     /* ── home feed ── */
     .feed-item { margin-bottom: 72px; }
-    .feed-item .head .pill { width: 100%; }
-    .pill.tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    .pill.tri > span:nth-child(2) { text-align: center; }
-    .pill.tri > span:nth-child(3) { text-align: right; }
-    .pill.tri > span { min-width: 0; }
-    .feed-item .media { margin-top: 8px; }
+    .feed-item .head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 500; line-height: 1.4; transition: color 0.15s; }
+    .feed-item .head > span:nth-child(1) { grid-column: 1 / span 4; }
+    .feed-item .head > span:nth-child(2) { grid-column: 5 / span 4; }
+    .feed-item .head > span:nth-child(3) { grid-column: 9 / span 4; }
+    .feed-item:hover .head { color: var(--pink); }
+    .feed-item .media { grid-column: 1 / span 8; min-width: 0; padding-right: 20px; }
+    .feed-item .side { grid-column: 9 / span 4; min-width: 0; font-size: 14px; line-height: 1.4; font-weight: 500; }
+    .feed-item .side ul { list-style: none; margin-top: 28px; }
+    .feed-item .side li::before { content: "→ "; }
     .media-box { background: #e9e9e9; overflow: hidden; aspect-ratio: 16 / 10; }
     .media-box img, .media-box video { width: 100%; height: 100%; object-fit: contain; }
 
@@ -82,7 +84,7 @@
 
     /* ── work rows ── */
     .row { margin-bottom: 64px; }
-    .row .left { grid-column: 1 / span 8; min-width: 0; }
+    .row .left { grid-column: 1 / span 12; min-width: 0; }
     .row .right { grid-column: 9 / span 4; min-width: 0; }
     .row .head { display: flex; gap: 8px; }
     .row .head .pill { width: 100%; }
@@ -103,11 +105,12 @@
     .d-full img, .d-full video { width: 100%; height: auto; object-fit: initial; }
     .d-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .d-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .d-text { padding: 90px 0 90px; }
+    .d-text { padding: 56px 0; }
+    .d-sec .d-text { padding-bottom: 40px; }
+    .d-text .lab { grid-column: 1 / span 5; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; line-height: 1.4; align-self: start; }
+    .d-text .num { display: inline-flex; align-items: center; justify-content: center; background: var(--pill); border-radius: 6px; padding: 2px 10px; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; }
     .d-text .col { grid-column: 7 / span 5; }
-    .d-text .label { margin-bottom: 14px; }
-    .d-text p { font-size: 17px; line-height: 1.4; letter-spacing: -0.005em; color: var(--gray); white-space: pre-line; }
-    .d-text p.lead { color: var(--ink); }
+    .d-text p { font-size: 17px; line-height: 1.7; color: var(--ink); white-space: pre-line; }
     .d-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: start; margin-bottom: 8px; }
     .d-grid > div { min-width: 0; }
     .d-grid img, .d-grid video { width: 100%; height: auto; }
@@ -152,17 +155,21 @@
       .intro-r { margin-top: 8px; }
       .page-intro { padding: 70px 0 50px; }
       .page-intro .d { font-size: 18px; margin-top: 12px; }
-      .pill.tri { grid-template-columns: 1fr auto; row-gap: 0; }
-      .pill.tri > span:nth-child(1) { grid-column: 1 / span 2; order: 3; color: var(--gray); font-size: 12px; }
-      .pill.tri > span:nth-child(2) { order: 1; text-align: left; }
-      .pill.tri > span:nth-child(3) { order: 2; }
+      .feed-item .head > span:nth-child(1) { grid-column: 1 / span 12; order: 3; color: var(--gray); font-size: 12px; }
+      .feed-item .head > span:nth-child(2) { grid-column: 1 / span 9; order: 1; }
+      .feed-item .head > span:nth-child(3) { grid-column: 10 / span 3; order: 2; text-align: right; }
+      .feed-item .media, .feed-item .side { grid-column: 1 / span 12; }
+      .feed-item .media { padding-right: 0; }
+      .feed-item .side { margin-top: 6px; }
+      .feed-item .side ul { margin-top: 14px; }
       .row .left, .row .right { grid-column: 1 / span 12; }
       .row .right { margin-top: 8px; }
       .row .blurb { max-width: none; }
       .d-hero { padding-top: 80px; }
       .d-hero h1 { font-size: 30px; }
       .d-tag { padding: 80px 0 40px; font-size: 18px; }
-      .d-text { padding: 50px 0; }
+      .d-text { padding: 36px 0; }
+      .d-text .lab { grid-column: 1 / span 12; margin-bottom: 12px; }
       .d-text .col { grid-column: 1 / span 12; }
       .d-text p { font-size: 16px; }
       .d-grid > div { grid-column: 1 / span 12 !important; }
@@ -255,6 +262,12 @@ function blurb(p) {
   var cut = t.slice(0, 120), i = cut.lastIndexOf(' ');
   return cut.slice(0, i > 60 ? i : 120) + '…';
 }
+function feedDesc(p) {
+  var t = descOf(p).replace(/\s+/g, ' ').trim();
+  if (t.length <= 300) return t;
+  var cut = t.slice(0, 300), i = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '));
+  return i > 120 ? cut.slice(0, i + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
+}
 function findProject(id) {
   var p = projects.find(function(x) { return x.id === id; });
   if (p) return { p: p, list: projects, kind: 'work' };
@@ -342,9 +355,16 @@ function viewHome() {
     '<section class="feed">';
   if (!projects.length) html += '<div class="empty">No projects</div>';
   projects.forEach(function(p) {
+    var credits = [p.client, p.collaboration].filter(Boolean);
     html += '<article class="feed-item hoverable click" data-open="' + esc(p.id) + '">' +
-      '<div class="head"><span class="pill hp tri"><span>' + esc(p.type || '') + '</span><span>' + esc(p.title) + '</span><span>' + esc(yearOf(p.date)) + '</span></span></div>' +
-      '<div class="media"><div class="media-box">' + mediaTag(p.thumbnail, { alt: p.title }) + '</div></div>' +
+      '<div class="head"><span>' + esc(p.type || '') + '</span><span>' + esc(p.title) + '</span><span>' + esc(yearOf(p.date)) + '</span></div>' +
+      '<div class="grid12 body">' +
+        '<div class="media"><div class="media-box">' + mediaTag(p.thumbnail, { alt: p.title }) + '</div></div>' +
+        '<div class="side">' +
+          (feedDesc(p) ? '<p>' + esc(feedDesc(p)) + '</p>' : '') +
+          (credits.length ? '<ul>' + credits.map(function(c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>' +
+      '</div>' +
     '</article>';
   });
   html += '</section></div>';
@@ -368,10 +388,6 @@ function rowHtml(p) {
       '<div class="left">' +
         '<div class="head"><span class="pill hp"><span>' + esc(p.title) + (sub ? ', ' + esc(sub) : '') + '</span><span>' + esc(yearOf(p.date)) + '</span></span></div>' +
         (th ? '<div class="thumbs">' + th + '</div>' : '') +
-      '</div>' +
-      '<div class="right">' +
-        '<div class="explore"><span class="pill hp"><span>Explore</span><span class="arrow">→</span></span></div>' +
-        '<div class="blurb">' + esc(blurb(p)) + '</div>' +
       '</div>' +
     '</div>' +
   '</article>';
@@ -455,12 +471,19 @@ function mediaGrid(items, title) {
   flush();
   return html;
 }
+function textBlock(num, title, text) {
+  return '<div class="d-text grid12">' +
+    '<div class="lab"><span class="num">' + ('0' + num).slice(-2) + '</span>' + (title ? '<span>' + esc(title) + '</span>' : '') + '</div>' +
+    '<div class="col">' + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>' +
+  '</div>';
+}
 function viewDetail(id) {
   var f = findProject(id);
   if (!f) return '<div class="view"><div class="empty" style="padding-top:150px">Project not found.</div></div>';
   var p = f.p;
   var meta = [p.client, p.collaboration, p.date].filter(Boolean).join(' · ');
   var desc = descOf(p);
+  var secNo = 1;
   var media = (p.media || []).filter(function(m) { return m.src || m.id; });
 
   // 히어로: 첫 미디어(없으면 썸네일)
@@ -477,16 +500,14 @@ function viewDetail(id) {
   }
 
   if (desc) {
-    html += '<section class="d-text grid12"><div class="col"><p class="lead">' + esc(desc) + '</p></div></section>';
+    html += textBlock(secNo++, 'Overview', desc);
   }
   if (rest.length) html += mediaGrid(rest, p.title);
 
   (p.sections || []).forEach(function(s) {
     html += '<section class="d-sec">';
     if (s.title || s.desc) {
-      html += '<div class="d-text grid12" style="padding-bottom:50px"><div class="col">' +
-        (s.title ? '<div class="label"><span class="pill">' + esc(s.title) + '</span></div>' : '') +
-        (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + '</div></div>';
+      html += textBlock(secNo++, s.title, s.desc);
     }
     if (s.embedUrl) html += '<div class="d-full"><div class="d-embed"><iframe src="' + esc(s.embedUrl) + '" allow="fullscreen"></iframe></div></div>';
     if (s.media && s.media.length) html += mediaGrid(s.media, s.title || p.title);
